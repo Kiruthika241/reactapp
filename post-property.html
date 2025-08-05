@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KeyNest - Post Property</title>
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        /* Dark background with gradient and shapes (no blur) */
+        body {
+            background: linear-gradient(135deg, #1c1c1e, #121212);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            color: #f8f9fa;
+        }
+
+        .background-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.12;
+        }
+
+        .shape1 {
+            width: 400px;
+            height: 400px;
+            background: #ff8c00;
+            top: -50px;
+            left: -50px;
+        }
+
+        .shape2 {
+            width: 500px;
+            height: 500px;
+            background: #ffc107;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .wizard-container {
+            position: relative;
+            max-width: 850px;
+            background: #1e1e20; /* No transparency */
+            border-radius: 20px;
+            box-shadow: 0px 20px 50px rgba(0, 0, 0, 0.7);
+            padding: 2.5rem;
+            z-index: 1;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .wizard-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .wizard-header h2 {
+            color: #f1f1f1;
+        }
+
+        .wizard-header p {
+            color: #a0a0a5;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 2;
+            text-decoration: none;
+            color: #f59826;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        .progress {
+            height: 12px;
+            border-radius: 50px;
+            background: #343a40;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #ff8c00, #ffc107);
+        }
+
+        .step {
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .btn-orange {
+            background-color: #ff8c00;
+            color: #fff;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(255, 140, 0, 0.4);
+        }
+
+        .btn-orange:hover {
+            background-color: #e67e00;
+        }
+
+        .btn-secondary {
+            background-color: #343a40;
+            color: #f8f9fa;
+            border-radius: 50px;
+        }
+
+        .btn-secondary:hover {
+            background-color: #495057;
+        }
+
+        .floating-label {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .floating-label input,
+        .floating-label textarea,
+        .floating-label select {
+            background-color: #2b2b2e;
+            color: #f8f9fa;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 1rem 0.75rem 0.25rem 0.75rem;
+            width: 100%;
+        }
+
+        .floating-label input::placeholder,
+        .floating-label textarea::placeholder {
+            color: #888;
+        }
+
+        .floating-label label {
+            position: absolute;
+            top: 12px;
+            left: 15px;
+            color: #999;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            pointer-events: none;
+        }
+
+        .floating-label input:focus+label,
+        .floating-label input:not(:placeholder-shown)+label,
+        .floating-label textarea:focus+label,
+        .floating-label textarea:not(:placeholder-shown)+label,
+        .floating-label select:focus+label {
+            top: -10px;
+            left: 10px;
+            font-size: 0.8rem;
+            color: #ffc107;
+            background: #1e1e20;
+            padding: 0 5px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn-container .btn {
+            width: 48%;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background shapes -->
+    <div class="background-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+    </div>
+
+    <!-- Back Button -->
+    <a href="index.html" class="back-btn">
+        <i class="bi bi-arrow-left-circle-fill me-1"></i> Back to Home
+    </a>
+
+    <!-- Wizard Container -->
+    <div class="wizard-container">
+        <div class="wizard-header">
+            <h2><i class="bi bi-house-add me-2"></i> Post Your Property</h2>
+            <p>Step-by-step to reach thousands of buyers</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress mb-4">
+            <div id="progressBar" class="progress-bar" role="progressbar" style="width: 33%;"></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step active" id="step1">
+            <div class="floating-label">
+                <input type="text" id="title" placeholder=" " required />
+                <label for="title">Property Title</label>
+            </div>
+            <div class="floating-label">
+                <input type="text" id="location" placeholder=" " required />
+                <label for="location">Location</label>
+            </div>
+            <button class="btn btn-orange w-100" onclick="nextStep()">
+                Next <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" id="step2">
+            <div class="floating-label">
+                <input type="number" id="price" placeholder=" " required />
+                <label for="price">Price (₹)</label>
+            </div>
+            <div class="floating-label">
+                <select id="type" required>
+                    <option value="" disabled selected hidden></option>
+                    <option>Apartment/Flat</option>
+                    <option>Villa/Home</option>
+                    <option>Plot/Land</option>
+                    <option>Commercial Space</option>
+                </select>
+                <label for="type">Property Type</label>
+            </div>
+            <div class="floating-label">
+                <select id="purpose" required>
+                    <option value="" disabled selected hidden></option>
+                    <option>For Sale</option>
+                    <option>For Rent</option>
+                </select>
+                <label for="purpose">Purpose</label>
+            </div>
+            <div class="btn-container">
+                <button class="btn btn-secondary" onclick="prevStep()">
+                    <i class="bi bi-arrow-left me-1"></i> Back
+                </button>
+                <button class="btn btn-orange" onclick="nextStep()">
+                    Next <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" id="step3">
+            <div class="floating-label">
+                <input type="file" id="images" multiple />
+                <label for="images">Upload Property Images</label>
+            </div>
+            <div class="floating-label">
+                <textarea id="description" rows="4" placeholder=" "></textarea>
+                <label for="description">Property Description</label>
+            </div>
+            <div class="btn-container">
+                <button class="btn btn-secondary" onclick="prevStep()">
+                    <i class="bi bi-arrow-left me-1"></i> Back
+                </button>
+                <button class="btn btn-orange" onclick="submitForm()">
+                    <i class="bi bi-upload me-1"></i> Post Property
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+
+        function showStep(step) {
+            document.querySelectorAll(".step").forEach((el) => el.classList.remove("active"));
+            document.querySelector("#step" + step).classList.add("active");
+            document.getElementById("progressBar").style.width = (step * 33.3) + "%";
+        }
+
+        function nextStep() {
+            if (currentStep < 3) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+
+        function submitForm() {
+            alert("🎉 Property posted successfully!");
+        }
+    </script>
+</body>
+
+</html>
